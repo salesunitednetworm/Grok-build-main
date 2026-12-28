@@ -62,11 +62,16 @@ export function ProposalPanel({
       return;
     }
     setSaved(data);
+    try {
+      localStorage.setItem(`help-proposal-${data.id}`, JSON.stringify(data));
+    } catch {
+      // The summary page can still load from the saved proposal when storage is unavailable.
+    }
   }
 
   return (
     <section id="proposal" className="panel p-5 sm:p-7">
-      <p className="kicker">Screen-share closer</p>
+      <p className="kicker">Onboarding proposal</p>
       <h2 className="display mt-2 text-4xl">
         Proposal for {brand.companyName}
       </h2>
@@ -109,19 +114,19 @@ export function ProposalPanel({
       </div>
 
       <form className="mt-6 grid gap-3 sm:grid-cols-2" onSubmit={submit}>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Contact name
           <input className="field mt-1" value={contactName} onChange={(event) => setContactName(event.target.value)} required />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Email
           <input className="field mt-1" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Phone
           <input className="field mt-1" value={phone} onChange={(event) => setPhone(event.target.value)} />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Onboarding window
           <select className="field mt-1" value={onboardingWindow} onChange={(event) => setOnboardingWindow(event.target.value)}>
             {WINDOWS.map((window) => (
@@ -129,14 +134,21 @@ export function ProposalPanel({
             ))}
           </select>
         </label>
-        <label className="text-xs text-[var(--muted)] sm:col-span-2">
+        <label className="text-sm text-[var(--muted)] sm:col-span-2">
           Notes for the onboarding team
           <textarea className="field mt-1 min-h-24" value={notes} onChange={(event) => setNotes(event.target.value)} />
         </label>
         <div className="sm:col-span-2">
-          <button type="submit" className="btn btn-primary" disabled={saving}>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={saving || brand.companyName.trim().length < 2 || brand.city.trim().length < 2}
+          >
             {saving ? "Saving proposal…" : "Generate proposal and reserve onboarding"}
           </button>
+          {brand.companyName.trim().length < 2 || brand.city.trim().length < 2 ? (
+            <p className="mt-3 text-sm text-[var(--muted)]">Enter a company name and city before generating the proposal.</p>
+          ) : null}
           {error ? <p className="mt-3 text-sm text-[var(--bad)]">{error}</p> : null}
         </div>
       </form>

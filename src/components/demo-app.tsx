@@ -70,7 +70,8 @@ export function DemoApp() {
               </div>
               <div>
                 <p className="text-sm font-semibold tracking-tight">HELP Technologies</p>
-                <p className="text-xs text-[var(--muted)]">60-second front desk demo</p>
+                <p className="text-sm text-[var(--muted)]">60-second front desk demo</p>
+                <p className="text-xs text-[var(--muted)] sm:hidden">Sample data · fictional homeowners</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -91,7 +92,7 @@ export function DemoApp() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="trade-row">
             {TRADE_LIST.map((item) => (
               <button
                 key={item.id}
@@ -110,12 +111,12 @@ export function DemoApp() {
       <main className="shell pt-8">
         <section className="grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr]">
           <div>
-            <p className="kicker">Live closing weapon · {trade.label}</p>
+            <p className="kicker">Live walkthrough · {trade.label}</p>
             <h1 className="display mt-3 max-w-3xl text-5xl sm:text-6xl">
               {brand.companyName || "Your shop"} books the job before the voicemail finishes.
             </h1>
             <div className="mt-6 grid gap-2 sm:grid-cols-2">
-              <label className="text-xs text-[var(--muted)]">
+              <label className="text-sm text-[var(--muted)]">
                 Company name
                 <input
                   className="field mt-1"
@@ -124,7 +125,7 @@ export function DemoApp() {
                   onChange={(event) => setBrand((current) => ({ ...current, companyName: event.target.value }))}
                 />
               </label>
-              <label className="text-xs text-[var(--muted)]">
+              <label className="text-sm text-[var(--muted)]">
                 City / state
                 <input
                   className="field mt-1"
@@ -136,7 +137,7 @@ export function DemoApp() {
             </div>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)]">
               Pick the trade, type the company and city, then drop a missed call or a cold estimate.
-              The pipeline texts the homeowner, qualifies the job, drafts a scope for owner approval,
+              The front desk texts the homeowner, qualifies the job, drafts a scope for owner approval,
               and puts a real appointment on the calendar — branded as {brand.companyName || "the contractor"} in{" "}
               {brand.city || "their market"}.
             </p>
@@ -150,7 +151,7 @@ export function DemoApp() {
             </div>
           </div>
           <aside className="panel p-5">
-            <p className="kicker">On this screen share</p>
+            <p className="kicker">What you will see</p>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-[var(--muted)]">
               <li>Missed-call SMS in under 15 seconds, with a homeowner reply.</li>
               <li>HOT / WARM / COLD intake with the reasons a shop owner can defend.</li>

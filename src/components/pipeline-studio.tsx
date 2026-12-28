@@ -74,7 +74,7 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
     });
     const data = (await response.json()) as InboundRun & { error?: string };
     if (!response.ok) {
-      setError(data.error || "The rescue run could not start.");
+      setError(data.error || "The rescue could not start. Check the company name and city, then try again.");
       return;
     }
     setRun(data);
@@ -92,7 +92,7 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
     <section id="pipeline" className="panel p-5 sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="kicker">Mode A · Missed call / inbound lead rescue</p>
+          <p className="kicker">Missed-call rescue</p>
           <h2 className="display mt-2 text-4xl">Watch a missed call become a booked visit.</h2>
         </div>
         <div className="flex gap-2">
@@ -108,7 +108,7 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="text-sm font-semibold">Homeowner inquiry</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="preset-row mt-3">
             {trade.inboundPresets.map((preset) => (
               <button
                 key={preset.id}
@@ -120,17 +120,26 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
               </button>
             ))}
           </div>
-          <textarea
-            className="field mt-3 min-h-32"
-            value={inquiry}
-            maxLength={800}
-            onChange={(event) => {
-              setInquiry(event.target.value);
-              setPresetId("");
-            }}
-          />
+          <label className="mt-3 block text-sm text-[var(--muted)]">
+            Inquiry details
+            <textarea
+              className="field inquiry mt-1"
+              value={inquiry}
+              maxLength={800}
+              rows={5}
+              onChange={(event) => {
+                setInquiry(event.target.value);
+                setPresetId("");
+              }}
+            />
+          </label>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="btn btn-primary" onClick={start} disabled={running}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={start}
+              disabled={running || brand.companyName.trim().length < 2 || brand.city.trim().length < 2}
+            >
               {run ? "Run again" : "Start the rescue"}
             </button>
             <button
@@ -145,6 +154,9 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
               Skip to booking
             </button>
           </div>
+          {brand.companyName.trim().length < 2 || brand.city.trim().length < 2 ? (
+            <p className="mt-3 text-sm text-[var(--muted)]">Enter a company name and city to start the rescue.</p>
+          ) : null}
           {error ? <p className="mt-3 text-sm text-[var(--bad)]">{error}</p> : null}
 
           <ol className="mt-6 space-y-3">
@@ -177,8 +189,8 @@ export function PipelineStudio({ brand }: { brand: Brand }) {
             />
           ) : (
             <div className="rounded-[28px] border border-dashed border-[var(--line-strong)] p-8 text-sm leading-6 text-[var(--muted)]">
-              Start a run to open the iPhone thread. The first text leaves in under 15 seconds, branded as{" "}
-              {brand.companyName}.
+              Start the rescue to open the homeowner text thread. The first message leaves in under 15 seconds, branded as{" "}
+              {brand.companyName || "the shop"}.
             </div>
           )}
         </div>

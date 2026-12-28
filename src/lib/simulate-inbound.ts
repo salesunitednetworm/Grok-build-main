@@ -70,7 +70,7 @@ function scoreLead(inquiry: string, job: JobTemplate): { score: LeadScore; reaso
   const reasons: string[] = [];
 
   if (hotHits.length > 0) {
-    reasons.push(`Urgency language detected: ${hotHits.slice(0, 3).join(", ")}.`);
+    reasons.push(`The homeowner used urgent language: ${hotHits.slice(0, 3).join(", ")}.`);
   }
   if (job.high >= 8000) {
     reasons.push(`${job.label} is a high-ticket job if the homeowner stays engaged.`);

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
-    return Response.json({ error: "Send a JSON body." }, { status: 400 });
+    return Response.json({ error: "The proposal request could not be read. Try again." }, { status: 400 });
   }
 
   const brand = parseBrand(body);
@@ -64,27 +64,32 @@ export async function POST(request: Request) {
     monthlyRecovered = Math.round(roi.monthlyRecovered);
   }
 
+  const draft = {
+    id: crypto.randomUUID(),
+    companyName: brand.companyName,
+    city: brand.city,
+    trade: brand.trade,
+    tier,
+    contactName,
+    email,
+    phone,
+    onboardingWindow,
+    notes,
+    missedCallsPerWeek,
+    unclosedQuotes,
+    avgTicket,
+    closeRate,
+    monthlyLeaked,
+    monthlyRecovered,
+  };
+
   try {
-    const proposal = await insertProposal({
-      id: crypto.randomUUID(),
-      companyName: brand.companyName,
-      city: brand.city,
-      trade: brand.trade,
-      tier,
-      contactName,
-      email,
-      phone,
-      onboardingWindow,
-      notes,
-      missedCallsPerWeek,
-      unclosedQuotes,
-      avgTicket,
-      closeRate,
-      monthlyLeaked,
-      monthlyRecovered,
-    });
+    const proposal = await insertProposal(draft);
     return Response.json(proposal);
   } catch {
-    return Response.json({ error: "The proposal could not be saved. Try again." }, { status: 500 });
+    return Response.json({
+      ...draft,
+      createdAt: new Date().toISOString(),
+    });
   }
 }

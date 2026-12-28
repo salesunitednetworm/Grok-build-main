@@ -6,24 +6,23 @@ Live sales demo for HELP Technologies. A contractor picks a trade, types a compa
 
 - Five trade skins: HVAC, Roofing, Solar & Battery, Electrical, Plumbing
 - Instant rebrand of texts, estimates, calendar, and proposal
-- Mode A: missed-call rescue with SMS thread, intake score, approval gate, and booking
-- Mode B: 30-day dead-quote revival sequence and recovery booking
-- ROI calculator for leaked and recovered revenue
-- Branded proposal checkout saved to the app database
+- Missed-call rescue with a text thread, lead score, approval step, and booking
+- 30-day dead-quote revival sequence and recovery booking
+- Revenue calculator for leaked and recovered work
+- Branded proposal checkout with a printable executive summary
 
-All homeowner records are fictional. The simulation engine runs locally with no paid APIs.
+All homeowner records are fictional. The walkthrough runs on its own, with no paid services required.
 
-## Local development
+## Run locally
 
 ```bash
 npm install
-env -u DATABASE_URL npm run dev
+npm run dev
 ```
 
 ```bash
 npm test
 npm run lint
-env -u DATABASE_URL npm run build
+npm run build
+npm start
 ```
-
-When `DATABASE_URL` is unset, proposals are stored in a local PGlite database under `.pglite/`.

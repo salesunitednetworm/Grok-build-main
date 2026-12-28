@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
-    return Response.json({ error: "Send a JSON body." }, { status: 400 });
+    return Response.json({ error: "The rescue request could not be read. Try again." }, { status: 400 });
   }
 
   const brand = parseBrand(body);

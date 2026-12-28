@@ -75,7 +75,7 @@ export function RevivalStudio({ brand }: { brand: Brand }) {
 
   return (
     <section id="revival" className="panel p-5 sm:p-7">
-      <p className="kicker">Mode B · Dead-quote reviver</p>
+      <p className="kicker">Dead-quote revival</p>
       <h2 className="display mt-2 max-w-3xl text-4xl">A 30-day sequence that reopens the file and books the work.</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
         Load a quote that has been sitting for weeks, or type the customer, job, and amount. Every touch is rewritten
@@ -96,27 +96,35 @@ export function RevivalStudio({ brand }: { brand: Brand }) {
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Customer
           <input className="field mt-1" value={customer} onChange={(event) => { setCustomer(event.target.value); setPresetId(""); }} />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Job
           <input className="field mt-1" value={job} onChange={(event) => { setJob(event.target.value); setPresetId(""); }} />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Quote amount
           <input className="field mt-1" inputMode="numeric" value={amount} onChange={(event) => { setAmount(event.target.value); setPresetId(""); }} />
         </label>
-        <label className="text-xs text-[var(--muted)]">
+        <label className="text-sm text-[var(--muted)]">
           Days sitting
           <input className="field mt-1" inputMode="numeric" value={ageDays} onChange={(event) => { setAgeDays(event.target.value); setPresetId(""); }} />
         </label>
       </div>
 
-      <button type="button" className="btn btn-primary mt-4" onClick={generate}>
+      <button
+        type="button"
+        className="btn btn-primary mt-4"
+        onClick={generate}
+        disabled={brand.companyName.trim().length < 2 || brand.city.trim().length < 2}
+      >
         Build the 30-day sequence
       </button>
+      {brand.companyName.trim().length < 2 || brand.city.trim().length < 2 ? (
+        <p className="mt-3 text-sm text-[var(--muted)]">Enter a company name and city to build the sequence.</p>
+      ) : null}
       {error ? <p className="mt-3 text-sm text-[var(--bad)]">{error}</p> : null}
 
       {run ? (
@@ -134,7 +142,9 @@ export function RevivalStudio({ brand }: { brand: Brand }) {
                 }`}
                 onClick={() => setActiveDay(touch.day)}
               >
-                <p className="kicker">Day {touch.day} · {touch.channel}</p>
+                <p className="kicker">
+                  Day {touch.day} · {touch.channel === "sms" ? "Text" : touch.channel === "email" ? "Email" : "Owner call"}
+                </p>
                 <p className="mt-1 font-semibold">{touch.title}</p>
                 <p className="mt-1 text-sm text-[var(--muted)]">{touch.preview}</p>
               </button>

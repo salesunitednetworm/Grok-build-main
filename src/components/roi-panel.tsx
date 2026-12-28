@@ -54,9 +54,9 @@ export function RoiPanel({
       <p className="kicker">Revenue recovery calculator</p>
       <h2 className="display mt-2 text-4xl">Put a monthly number on the leak.</h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-        Missed-call leak uses 4.33 weeks per month and the shop&apos;s close rate. Sitting quotes are treated as a
-        book, with 25% modeled as closable this month if someone actually follows up. Recovery rates stay
-        conservative: 42% of missed-call leak and 38% of quote leak.
+        Move the sliders to match the shop. Missed calls and sitting quotes are turned into a monthly leak, then a
+        conservative recovery number the owner can defend. Payback compares that recovery with the setup fee after
+        the monthly plan.
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

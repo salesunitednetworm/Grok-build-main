@@ -28,8 +28,8 @@ export function PhoneThread({
         </div>
         <div className="border-b border-white/10 px-4 pb-3">
           <p className="text-[11px] uppercase tracking-[0.14em] text-white/45">Messages</p>
-          <p className="text-sm font-semibold">{companyName}</p>
-          <p className="text-xs text-white/55">{homeowner}</p>
+          <p className="truncate text-sm font-semibold">{companyName}</p>
+          <p className="truncate text-xs text-white/55">{homeowner}</p>
         </div>
         <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-3 py-3">
           {shown.length === 0 ? (

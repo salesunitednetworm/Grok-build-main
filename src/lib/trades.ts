@@ -23,7 +23,7 @@ export const TRADES: Record<TradeId, TradeSkin> = {
         lines: [
           { item: "Priority diagnostic", detail: "Arrival window, system pressures, electrical, and airflow", low: 129, high: 189 },
           { item: "Common repair allowance", detail: "Capacitor, contactor, or condensate safety switch", low: 180, high: 420 },
-          { item: "After-hours reserve", detail: "Held only if the homeowner confirms an evening arrival", low: 0, high: 95 },
+          { item: "Evening arrival reserve", detail: "Held only if the homeowner confirms an evening arrival", low: 0, high: 95 },
         ],
       },
       {

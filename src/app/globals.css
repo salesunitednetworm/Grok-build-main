@@ -55,16 +55,20 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 176px;
 }
 
 body {
   margin: 0;
   min-height: 100%;
+  max-width: 100%;
   background:
     radial-gradient(1200px 500px at 10% -10%, var(--accent-soft), transparent 55%),
     var(--bg);
   color: var(--ink);
   font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 button,
@@ -72,6 +76,7 @@ input,
 textarea,
 select {
   font: inherit;
+  font-size: 16px;
 }
 
 ::selection {
@@ -81,6 +86,11 @@ select {
 .shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
+}
+
+main,
+footer {
+  overflow-x: clip;
 }
 
 .panel {
@@ -102,7 +112,8 @@ select {
   font-family: var(--font-fraunces), Georgia, serif;
   font-weight: 560;
   letter-spacing: -0.03em;
-  line-height: 0.98;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
 }
 
 .btn {
@@ -115,6 +126,7 @@ select {
   border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
+  text-decoration: none;
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, opacity 160ms ease;
 }
 
@@ -146,12 +158,14 @@ select {
 
 .field {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
-  padding: 10px 12px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.4;
   outline: none;
 }
 
@@ -165,10 +179,24 @@ select {
   background: transparent;
   color: var(--ink);
   border-radius: 999px;
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 8px 14px;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.trade-row,
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inquiry {
+  min-height: 168px;
+  resize: vertical;
 }
 
 .chip[aria-pressed="true"],
@@ -197,7 +225,7 @@ select {
 .phone-screen {
   background: #161a22;
   border-radius: 26px;
-  min-height: 460px;
+  min-height: 420px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -207,8 +235,9 @@ select {
   max-width: 86%;
   padding: 9px 12px;
   border-radius: 16px;
-  font-size: 13.5px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   animation: rise 280ms ease;
 }
 
@@ -252,16 +281,44 @@ select {
 
 .range {
   width: 100%;
+  min-height: 44px;
   accent-color: var(--accent);
+  font-size: 16px;
+}
+
+#pipeline,
+#revival,
+#roi,
+#proposal {
+  scroll-margin-top: 176px;
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 208px;
+  }
+
+  #pipeline,
+  #revival,
+  #roi,
+  #proposal {
+    scroll-margin-top: 208px;
+  }
+
   .shell {
-    width: min(100% - 20px, 1180px);
+    width: min(100% - 24px, 1180px);
   }
 
   .display {
-    font-size: 40px !important;
+    font-size: 36px !important;
+  }
+
+  .panel {
+    border-radius: 18px;
+  }
+
+  .phone-screen {
+    min-height: 380px;
   }
 }
 
